@@ -558,7 +558,24 @@
     .logistics-step span { color: var(--gold); font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; }
     .logistics-step strong { display: block; margin-top: 6px; font-size: 13px; }
     .logistics-step p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .logistics-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .logistics-image img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+
+    .facility { background: var(--surface); }
+    .facility-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 42px; }
+    .facility-head .section-copy { max-width: 520px; margin: 0; }
+    .facility-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
+    .facility-item { position: relative; overflow: hidden; margin: 0; background: var(--navy); }
+    .facility-item:first-child { grid-column: span 2; }
+    .facility-item img,
+    .packing-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+    .facility-item:hover img,
+    .packing-item:hover img { transform: scale(1.04); }
+    .facility-item::after,
+    .packing-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(4, 22, 33, 0.78) 100%); pointer-events: none; }
+    .facility-caption,
+    .packing-caption { position: absolute; z-index: 1; right: 18px; bottom: 16px; left: 18px; color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .packing-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .packing-item { position: relative; overflow: hidden; margin: 0; aspect-ratio: 4 / 5; background: var(--surface); }
 
     .insights-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 40px; }
     .insights-list { border-top: 1px solid var(--line); }
@@ -675,7 +692,10 @@
       .service-card:last-child { border-bottom: 0; }
       .about-grid, .custom-grid, .quality-grid, .logistics-grid, .contact-panel { grid-template-columns: 1fr; }
       .why-head { grid-template-columns: 1fr; gap: 22px; }
-      .products-head, .insights-head { align-items: flex-start; flex-direction: column; gap: 22px; }
+      .products-head, .insights-head, .facility-head { align-items: flex-start; flex-direction: column; gap: 22px; }
+      .facility-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; }
+      .facility-item:first-child { grid-column: span 2; }
+      .packing-gallery { grid-template-columns: repeat(2, 1fr); }
       .quality-image { order: 2; }
       .logistics-image { order: 2; }
       .footer-main { grid-template-columns: 1fr 1fr; }
@@ -709,6 +729,9 @@
       .about-points { grid-template-columns: 1fr; }
       .why-grid { grid-template-columns: 1fr; }
       .why-item { min-height: auto; padding: 28px 24px; }
+      .facility-gallery { grid-auto-rows: 160px; gap: 10px; }
+      .facility-caption, .packing-caption { right: 12px; bottom: 10px; left: 12px; font-size: 10px; }
+      .packing-gallery { gap: 10px; }
       .product-grid { grid-template-columns: 1fr; }
       .product-body { padding: 24px; }
       .spec-list { grid-template-columns: 1fr; }
@@ -788,7 +811,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-bg">
-        <img src="./yongxing-assets/hero-casings.jpg" alt="Natural hog casings prepared on a stainless steel table" width="1600" height="900" fetchpriority="high">
+        <img src="./yongxing-assets/facility-hero.jpg" alt="Yongxing Casings factory and export yard in Rugao" width="1920" height="1080" fetchpriority="high">
       </div>
       <div class="container hero-inner">
         <div class="hero-content reveal">
@@ -851,7 +874,7 @@
     <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-visual reveal">
-          <img src="./yongxing-assets/factory.jpg" alt="Natural casing processing inside a controlled facility" width="1600" height="900" loading="lazy">
+          <img src="./yongxing-assets/production-line-1.jpg" alt="Yongxing workers processing natural casings in a clean production hall" width="1400" height="1000" loading="lazy">
           <div class="about-caption">
             <div><strong>Yongxing Casings</strong><span>Rugao · Jiangsu · China</span></div>
             <span>Since 1993</span>
@@ -918,6 +941,48 @@
       </div>
     </section>
 
+    <section class="section facility" id="facility">
+      <div class="container">
+        <div class="facility-head reveal">
+          <div>
+            <p class="eyebrow">Inside Yongxing</p>
+            <h2 class="section-title">Our facility. Our standards.</h2>
+          </div>
+          <p class="section-copy">A look inside our storage and production environment in Rugao — organized spaces, controlled handling and practical export operations.</p>
+        </div>
+        <div class="facility-gallery">
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-overview.jpg" alt="Overview of Yongxing casing storage areas" width="1400" height="700" loading="lazy">
+            <figcaption class="facility-caption">Storage overview</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-interior.jpg" alt="Indoor drum storage at Yongxing" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Indoor storage</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-yard-1.jpg" alt="Outdoor drum staging area" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Outdoor staging</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-yard-2.jpg" alt="Covered barrel storage yard" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Covered storage</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-red-barrels.jpg" alt="Red drums stored inside the facility" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Red drum storage</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-black-barrels-1.jpg" alt="Black drums arranged on storage racks" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Racked storage</figcaption>
+          </figure>
+          <figure class="facility-item reveal">
+            <img src="./yongxing-assets/storage-black-barrels-2.jpg" alt="Batch storage inside the Yongxing warehouse" width="900" height="700" loading="lazy">
+            <figcaption class="facility-caption">Batch storage</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="products">
       <div class="container">
         <div class="products-head reveal">
@@ -930,7 +995,7 @@
         <div class="product-grid">
           <article class="product-card reveal">
             <div class="product-image">
-              <img src="./yongxing-assets/hero-casings.jpg" alt="Natural hog casings" width="1600" height="900" loading="lazy">
+              <img src="./yongxing-assets/product-hog-casings.jpg" alt="Salted natural hog casings" width="1200" height="750" loading="lazy">
               <span class="product-tag">Hog casing</span>
             </div>
             <div class="product-body">
@@ -947,7 +1012,7 @@
           </article>
           <article class="product-card reveal">
             <div class="product-image">
-              <img src="./yongxing-assets/sheep-casings.jpg" alt="Natural sheep casings" width="1200" height="900" loading="lazy">
+              <img src="./yongxing-assets/product-net-packed.jpg" alt="Natural casings packed in net bags" width="1200" height="750" loading="lazy">
               <span class="product-tag">Sheep casing</span>
             </div>
             <div class="product-body">
@@ -962,6 +1027,24 @@
               <a class="btn btn-outline" href="mailto:rgcjh@outlook.com?subject=Sheep%20casing%20quotation%20request">Request sheep casing quote</a>
             </div>
           </article>
+        </div>
+        <div class="packing-gallery" aria-label="Product and packing gallery">
+          <figure class="packing-item reveal">
+            <img src="./yongxing-assets/packing-tubing-1.jpg" alt="Natural hog casing tubing packed in a drum" width="800" height="1000" loading="lazy">
+            <figcaption class="packing-caption">Drum-packed tubing</figcaption>
+          </figure>
+          <figure class="packing-item reveal">
+            <img src="./yongxing-assets/packing-tubing-2.jpg" alt="Prepared natural casings inside a packing drum" width="800" height="1000" loading="lazy">
+            <figcaption class="packing-caption">Prepared casings</figcaption>
+          </figure>
+          <figure class="packing-item reveal">
+            <img src="./yongxing-assets/packing-tubing-3.jpg" alt="Natural casing bundles packed for export" width="800" height="1000" loading="lazy">
+            <figcaption class="packing-caption">Export packing</figcaption>
+          </figure>
+          <figure class="packing-item reveal">
+            <img src="./yongxing-assets/packing-net-1.jpg" alt="Net-packed natural casings ready for shipment" width="800" height="1000" loading="lazy">
+            <figcaption class="packing-caption">Net-packed casings</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -998,7 +1081,7 @@
     <section class="section" id="quality">
       <div class="container quality-grid">
         <div class="quality-image reveal">
-          <img src="./yongxing-assets/factory.jpg" alt="Controlled natural casing production and handling" width="1600" height="900" loading="lazy">
+          <img src="./yongxing-assets/production-line-2.jpg" alt="Controlled natural casing production and handling at Yongxing" width="1400" height="1000" loading="lazy">
           <div class="quality-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
             <div><strong>ISO 22000 &amp; HACCP</strong><span>Quality management</span></div>
@@ -1033,7 +1116,7 @@
     <section class="section logistics">
       <div class="container logistics-grid">
         <div class="logistics-image reveal">
-          <img src="./yongxing-assets/export-logistics.jpg" alt="Export cartons and logistics warehouse" width="1400" height="900" loading="lazy">
+          <img src="./yongxing-assets/logistics-collage.jpg" alt="Yongxing export trucks, containers and loading operations" width="1600" height="780" loading="lazy">
         </div>
         <div class="logistics-copy reveal">
           <p class="eyebrow">Export &amp; logistics</p>
